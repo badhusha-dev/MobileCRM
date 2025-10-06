@@ -19,7 +19,7 @@ import { useAuth } from '../hooks/useAuth';
 
 const Stack = createStackNavigator<RootStackParamList>();
 
-export default function AppNavigator() {
+function AppNavigator() {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {
@@ -95,3 +95,5 @@ export default function AppNavigator() {
     </NavigationContainer>
   );
 }
+
+export default AppNavigator;
