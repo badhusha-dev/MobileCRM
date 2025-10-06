@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { FAB, Card, Title, Paragraph, Chip, ActivityIndicator, SegmentedButtons } from 'react-native-paper';
 import { useSubscription } from '@apollo/client';
@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { SUBSCRIBE_LEADS } from '../graphql/leads';
 import { RootStackParamList } from '../navigation/types';
-import { AuthContext } from '../navigation/AppNavigator';
+import { useAuth } from '../hooks/useAuth';
 import { canCreateCustomer } from '../utils/permissions';
 import { Lead, LeadStage } from '../types';
 
@@ -15,7 +15,7 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 export default function LeadsScreen() {
   const [selectedStage, setSelectedStage] = useState<LeadStage | undefined>(undefined);
   const navigation = useNavigation<NavigationProp>();
-  const { user } = useContext(AuthContext);
+  const { user } = useAuth();
 
   const { data, loading } = useSubscription(SUBSCRIBE_LEADS, {
     variables: { stage: selectedStage },

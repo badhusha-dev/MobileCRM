@@ -4,6 +4,7 @@ import { ApolloProvider } from '@apollo/client';
 import { Provider as PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppNavigator from './src/navigation/AppNavigator';
+import { AuthProvider } from './src/hooks/useAuth';
 import { createApolloClient } from './src/services/apollo.service';
 
 const hasuraUrl = process.env.EXPO_PUBLIC_HASURA_URL || 'https://my-hasura-instance.hasura.app/v1/graphql';
@@ -16,8 +17,10 @@ export default function App() {
     <ApolloProvider client={apolloClient}>
       <SafeAreaProvider>
         <PaperProvider>
-          <AppNavigator />
-          <StatusBar style="auto" />
+          <AuthProvider>
+            <AppNavigator />
+            <StatusBar style="auto" />
+          </AuthProvider>
         </PaperProvider>
       </SafeAreaProvider>
     </ApolloProvider>

@@ -1,7 +1,7 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { TextInput, Button, Title, Card, HelperText } from 'react-native-paper';
-import { AuthContext } from '../navigation/AppNavigator';
+import { useAuth } from '../hooks/useAuth';
 
 export default function AuthScreen() {
   const [email, setEmail] = useState('');
@@ -9,7 +9,7 @@ export default function AuthScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const { signIn } = useContext(AuthContext);
+  const { signIn } = useAuth();
 
   const handleLogin = async () => {
     if (!email || !password) {

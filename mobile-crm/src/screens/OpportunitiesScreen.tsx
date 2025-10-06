@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { FAB, Card, Title, Paragraph, Chip, ActivityIndicator, SegmentedButtons } from 'react-native-paper';
 import { useQuery } from '@apollo/client';
@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { GET_OPPORTUNITIES } from '../graphql/opportunities';
 import { RootStackParamList } from '../navigation/types';
-import { AuthContext } from '../navigation/AppNavigator';
+import { useAuth } from '../hooks/useAuth';
 import { canManageOpportunities } from '../utils/permissions';
 import { Opportunity, OpportunityStage } from '../types';
 
@@ -15,7 +15,7 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 export default function OpportunitiesScreen() {
   const [selectedStage, setSelectedStage] = useState<OpportunityStage | undefined>(undefined);
   const navigation = useNavigation<NavigationProp>();
-  const { user } = useContext(AuthContext);
+  const { user } = useAuth();
 
   const { data, loading, refetch } = useQuery(GET_OPPORTUNITIES, {
     variables: { stage: selectedStage },

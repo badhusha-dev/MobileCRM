@@ -1,15 +1,15 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { View, ScrollView, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { TextInput, Button, Card, HelperText, SegmentedButtons } from 'react-native-paper';
 import { useMutation } from '@apollo/client';
 import { useNavigation } from '@react-navigation/native';
 import { INSERT_ACTIVITY, GET_ACTIVITIES } from '../graphql/activities';
-import { AuthContext } from '../navigation/AppNavigator';
+import { useAuth } from '../hooks/useAuth';
 import { ActivityType } from '../types';
 
 export default function AddActivityScreen() {
   const navigation = useNavigation();
-  const { user } = useContext(AuthContext);
+  const { user } = useAuth();
   const [type, setType] = useState<ActivityType>('call');
   const [subject, setSubject] = useState('');
   const [description, setDescription] = useState('');

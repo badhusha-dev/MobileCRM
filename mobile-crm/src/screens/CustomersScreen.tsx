@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState } from 'react';
 import { View, FlatList, StyleSheet, RefreshControl } from 'react-native';
 import { Searchbar, FAB, Card, Title, Paragraph, ActivityIndicator, IconButton } from 'react-native-paper';
 import { useQuery } from '@apollo/client';
@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { GET_CUSTOMERS } from '../graphql/customers';
 import { RootStackParamList } from '../navigation/types';
-import { AuthContext } from '../navigation/AppNavigator';
+import { useAuth } from '../hooks/useAuth';
 import { canCreateCustomer } from '../utils/permissions';
 import { Customer } from '../types';
 
@@ -18,7 +18,7 @@ export default function CustomersScreen() {
   const pageSize = 20;
 
   const navigation = useNavigation<NavigationProp>();
-  const { user } = useContext(AuthContext);
+  const { user } = useAuth();
 
   const { data, loading, refetch, fetchMore } = useQuery(GET_CUSTOMERS, {
     variables: {

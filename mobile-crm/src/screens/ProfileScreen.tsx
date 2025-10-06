@@ -1,10 +1,10 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { Card, Title, Paragraph, Button, Divider, List } from 'react-native-paper';
-import { AuthContext } from '../navigation/AppNavigator';
+import { useAuth } from '../hooks/useAuth';
 
 export default function ProfileScreen() {
-  const { user, signOut } = useContext(AuthContext);
+  const { user, signOut } = useAuth();
 
   const handleLogout = async () => {
     await signOut();

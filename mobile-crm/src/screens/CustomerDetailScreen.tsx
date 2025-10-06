@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { Card, Title, Paragraph, Button, ActivityIndicator, Chip } from 'react-native-paper';
 import { useQuery, useMutation } from '@apollo/client';
@@ -6,7 +6,7 @@ import { useRoute, useNavigation, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { GET_CUSTOMER, DELETE_CUSTOMER, GET_CUSTOMERS } from '../graphql/customers';
 import { RootStackParamList } from '../navigation/types';
-import { AuthContext } from '../navigation/AppNavigator';
+import { useAuth } from '../hooks/useAuth';
 import { canDeleteCustomer, canEditCustomer } from '../utils/permissions';
 
 type RouteParams = RouteProp<RootStackParamList, 'CustomerDetail'>;
@@ -15,7 +15,7 @@ type NavigationProp = StackNavigationProp<RootStackParamList, 'CustomerDetail'>;
 export default function CustomerDetailScreen() {
   const route = useRoute<RouteParams>();
   const navigation = useNavigation<NavigationProp>();
-  const { user } = useContext(AuthContext);
+  const { user } = useAuth();
 
   const { data, loading } = useQuery(GET_CUSTOMER, {
     variables: { id: route.params.id },
