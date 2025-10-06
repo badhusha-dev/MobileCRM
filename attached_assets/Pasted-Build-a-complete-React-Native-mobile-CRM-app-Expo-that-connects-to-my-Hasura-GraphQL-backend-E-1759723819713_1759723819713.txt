@@ -1,0 +1,100 @@
+Build a complete React Native mobile CRM app (Expo) that connects to my Hasura GraphQL backend.
+
+Environment:
+- Hasura GraphQL endpoint: https://my-hasura-instance.hasura.app/v1/graphql
+- Use header: { "x-hasura-admin-secret": "secret123" } for development (but prepare code to use JWT in production)
+- Use Expo (managed workflow) and TypeScript.
+
+Libraries & Tools:
+- Apollo Client for GraphQL
+- React Navigation (stack + bottom tabs)
+- NativeWind (or TailwindCSS for RN) for styling
+- React Native Paper or shadcn-ui for mobile components (prefer simple clean UI)
+- AsyncStorage for local cache / tokens
+- Expo Notifications for push notifications (setup minimal)
+- React Hook Form for forms
+- Recharts alternative for RN (or simple charts with react-native-svg + victory-native) for analytics
+- Use GraphQL subscriptions for real-time updates
+
+App Structure:
+- src/
+  - components/
+  - screens/
+  - navigation/
+  - graphql/
+  - hooks/
+  - services/
+  - utils/
+  - types/
+
+Core Features (mobile CRM):
+1. Authentication:
+   - Login screen using JWT (allow header fallback to x-hasura-admin-secret for dev).
+   - Save JWT in secure storage and attach to Apollo headers.
+   - Role-based UI: roles (sales_rep, manager, admin).
+2. Navigation:
+   - Bottom tabs: Dashboard, Customers, Leads, Opportunities, Activities, Profile
+   - Stack navigation for details and forms
+3. Customers screen:
+   - List with search, pull-to-refresh, pagination (infinite scroll)
+   - Customer detail screen (contact info, recent activities, opportunities)
+   - Add / Edit customer modal
+   - Delete with confirmation
+4. Leads screen:
+   - Kanban-ish or list view by stage (New, Contacted, Qualified, Lost)
+   - Assign to user (dropdown)
+   - Move stage / update lead
+5. Opportunities:
+   - List with total value, stage filters
+   - Opportunity detail & update value/stage
+6. Activities:
+   - Create activity (call, meeting, email)
+   - Calendar view (or list by date)
+   - Notifications toast when assigned
+7. Dashboard:
+   - Summary cards: Total customers, Active leads, Pipeline value, Recent activities
+   - Small charts: New customers per week, Lead conversion rate
+8. Real-time & Sync:
+   - Use GraphQL subscriptions for real-time updates on lists and dashboards.
+   - Use Apollo cache for offline viewing; implement simple optimistic updates for mutations.
+9. Role-based UI & Permissions:
+   - UI components and actions hidden/disabled based on user role.
+   - Attach Hasura role header where applicable (x-hasura-role or via JWT claims).
+10. Push Notifications:
+    - When a lead is assigned to the logged-in user, show a native notification (Expo Notifications).
+    - Provide minimal serverless webhook example (Hasura event trigger) that calls Expo push API.
+11. Error & Loading States:
+    - Show spinners, pull-to-refresh, and inline error messages.
+12. Developer Experience:
+    - Provide .env.example with variables: HASURA_URL, EXPO_PUSH_KEY, AUTH_SERVER_URL.
+    - Scripts to run: `expo start`, `yarn ios`, `yarn android`.
+
+GraphQL:
+- Create sample queries/mutations/subscriptions for:
+  - GET_CUSTOMERS, INSERT_CUSTOMER, UPDATE_CUSTOMER, DELETE_CUSTOMER
+  - GET_LEADS, INSERT_LEAD, UPDATE_LEAD, SUBSCRIBE_LEADS
+  - GET_OPPORTUNITIES, mutation to change stage
+  - SUBSCRIBE_ACTIVITIES for real-time activity feed
+- Put queries in src/graphql/ and use codegen if possible (or simple typed hooks with apollo).
+
+UX & Design:
+- Clean mobile-first layout, light theme by default, accessible touch targets, modal forms for add/edit.
+- Use simple animations for navigation transitions.
+- Provide a dark theme toggle in Profile.
+
+Extras (optional but desired):
+- CSV export for customers (share or save to device)
+- Simple onboarding/walkthrough screens
+- Basic unit tests for critical hooks and components (example using jest + testing-library)
+
+Deliverables:
+- Full React Native TypeScript project scaffolded and runnable with Expo.
+- Working screens and flows for all features above connected to the Hasura endpoint.
+- Clear README with setup steps (how to replace dev admin secret with JWT, how to configure Expo push credentials, how to run Hasura event trigger example).
+
+Commands to run:
+- `yarn` or `npm install`
+- `expo start`
+
+Notes for AI dev: keep code modular and well-documented. Use minimal boilerplate but make components reusable. If any Hasura table field names are missing, scaffold sensible defaults and comment where to replace them with real schemas.
+
